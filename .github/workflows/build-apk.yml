@@ -1,4 +1,4 @@
-ame: Build APK
+name: Build APK
 
 # Yalnızca elle başlatılır: GitHub > Actions > Build APK > Run workflow
 on:
