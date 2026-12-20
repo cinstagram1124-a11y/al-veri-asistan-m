@@ -31,7 +31,8 @@ jobs:
           rm -f test/widget_test.dart
 
       - name: Paket sürüm çakışmasını düzelt
-        run: sed -i 's/path: ^1.9.1/path: ^1.9.0/' pubspec.yaml
+        run: |
+          sed -i 's/path: ^1.9.1/path: ^1.9.0/' pubspec.yaml
 
       - name: Paketleri indir
         run: flutter pub get
