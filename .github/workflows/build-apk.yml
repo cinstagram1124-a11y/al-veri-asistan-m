@@ -1,4 +1,4 @@
-name: Build APK
+ame: Build APK
 
 # Yalnızca elle başlatılır: GitHub > Actions > Build APK > Run workflow
 on:
@@ -20,14 +20,18 @@ jobs:
       - name: Flutter kur
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.4'
+          flutter-version: '3.29.3'
           channel: stable
 
-      - name: Android proje dosyalarını tamamla
+      - name: Android klasörünü Flutter şablonundan yeniden oluştur
         run: |
+          rm -rf android/gradle android/gradlew android/gradlew.bat
           rm -f android/build.gradle.kts android/settings.gradle.kts android/app/build.gradle.kts
           bash scripts_bootstrap_android.sh
           rm -f test/widget_test.dart
+
+      - name: Paket sürüm çakışmasını düzelt
+        run: sed -i 's/path: ^1.9.1/path: ^1.9.0/' pubspec.yaml
 
       - name: Paketleri indir
         run: flutter pub get
