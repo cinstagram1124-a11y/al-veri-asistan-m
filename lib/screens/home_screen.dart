@@ -277,8 +277,7 @@ class _ProductsPage extends StatelessWidget {
           return const _Empty(
             icon: Icons.error_outline,
             title: 'Ürünler yüklenemedi',
-            detail: 'Uygulamayı kapatıp yeniden aç.',
-          );
+           detail: '${snapshot.error}',
         }
         if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
         final items = snapshot.data!;
