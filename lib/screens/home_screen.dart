@@ -274,10 +274,11 @@ class _ProductsPage extends StatelessWidget {
       future: AppDatabase.instance.products(query: search),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return const _Empty(
+          return _Empty(
             icon: Icons.error_outline,
             title: 'Ürünler yüklenemedi',
-           detail: '${snapshot.error}',
+            detail: snapshot.error.toString(),
+          );
         }
         if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
         final items = snapshot.data!;
@@ -549,6 +550,7 @@ class _ListDetailState extends State<_ListDetail> {
       ),
     );
     if (ok != true) return;
+    if (!mounted) return;
     final chosen = selected;
     if (chosen == null) {
       showMessage(context, 'Satın alınan ürünü katalogdan seçmelisin.');

@@ -4,7 +4,7 @@ import 'package:ev_asistanim/utils/price_calculator.dart';
 
 void main() {
   test('Product round-trips its identifying and package fields', () {
-    final product = Product(
+    const product = Product(
       id: 7,
       name: 'Süt',
       brand: 'Örnek',
